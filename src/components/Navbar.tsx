@@ -11,12 +11,12 @@ import {
   ChevronDown,
   Sparkles,
   Crown,
-  Palette,
-  Check
+  Sun,
+  Moon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useNotifications } from '../context/NotificationContext.tsx';
-import { useTheme, THEME_OPTIONS } from '../context/ThemeContext.tsx';
+import { useTheme } from '../context/ThemeContext.tsx';
 
 interface NavbarProps {
   currentTab: string;
@@ -27,7 +27,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, onOpenAuth }) => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { notifications, unreadCount, markRead, markAllRead } = useNotifications();
-  const { theme, setTheme, currentTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showThemeMenu, setShowThemeMenu] = useState(false);
@@ -154,67 +154,25 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onNavigate, onOpenAu
 
           {/* Zone 3: 1 primary action or User profile */}
           <div className="flex items-center gap-3 shrink-0">
-            {/* Quick 5-Theme Switcher Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setShowThemeMenu(!showThemeMenu)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-700 bg-[#151f33] hover:bg-slate-800 text-xs text-slate-300 hover:text-white transition-colors"
-                title="Switch Theme (5 Available)"
-              >
-                <div
-                  className="w-3.5 h-3.5 rounded-full border border-white/20 shrink-0"
-                  style={{ backgroundColor: currentTheme.primaryColor }}
-                />
-                <span className="hidden sm:inline text-[11px] font-medium">
-                  {currentTheme.name.split(' ')[0]}
-                </span>
-                <Palette className="w-3.5 h-3.5 text-slate-400" />
-              </button>
-
-              {showThemeMenu && (
-                <div className="absolute right-0 mt-2 w-64 bg-[#151f33] rounded-2xl shadow-2xl border border-slate-700 p-2 z-50 text-white animate-in fade-in duration-150">
-                  <div className="px-2.5 py-1.5 mb-1 border-b border-slate-800 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-slate-300">Select Theme</span>
-                    <span className="text-[10px] text-indigo-400 font-semibold">5 Themes</span>
-                  </div>
-                  <div className="space-y-1">
-                    {THEME_OPTIONS.map((t) => {
-                      const isSelected = theme === t.id;
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => {
-                            setTheme(t.id);
-                            setShowThemeMenu(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition-colors text-left ${
-                            isSelected
-                              ? 'bg-white/10 text-white font-bold'
-                              : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <span
-                              className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
-                              style={{ backgroundColor: t.primaryColor }}
-                            />
-                            <div>
-                              <span className="block leading-tight text-xs">{t.name}</span>
-                              <span className="block text-[10px] text-slate-400 font-normal">
-                                {t.tagline}
-                              </span>
-                            </div>
-                          </div>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+            {/* Dark / Light Theme Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-[#151f33] hover:bg-slate-800 text-xs text-slate-300 hover:text-white transition-colors"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline text-[11px] font-medium">Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-indigo-400" />
+                  <span className="hidden sm:inline text-[11px] font-medium">Dark</span>
+                </>
               )}
-            </div>
+            </button>
 
             {/* Notification Bell */}
             {isAuthenticated && (

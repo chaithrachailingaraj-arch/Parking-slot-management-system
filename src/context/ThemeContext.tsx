@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type ThemeId = 'navy' | 'obsidian' | 'emerald' | 'sapphire' | 'light';
+export type ThemeId = 'dark' | 'light';
 
 export interface ThemeOption {
   id: ThemeId;
@@ -16,10 +16,10 @@ export interface ThemeOption {
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
-    id: 'navy',
-    name: 'Cyber Dark Navy',
+    id: 'dark',
+    name: 'Dark Mode',
     tagline: 'High-Tech Automotive Night',
-    badge: 'DEFAULT',
+    badge: 'DARK',
     primaryColor: '#7957FF',
     bgColor: '#101828',
     cardColor: '#151f33',
@@ -27,43 +27,10 @@ export const THEME_OPTIONS: ThemeOption[] = [
     description: 'Deep navy background with electric purple neon highlights. Ideal for night operations and low-light glare reduction.'
   },
   {
-    id: 'obsidian',
-    name: 'Obsidian Gold VIP',
-    tagline: 'Luxury Executive Concierge',
-    badge: 'LUXURY',
-    primaryColor: '#F59E0B',
-    bgColor: '#0B0D11',
-    cardColor: '#161920',
-    borderColor: '#262934',
-    description: 'Pure obsidian noir with warm champagne amber accents. Designed for VIP valet plazas and executive suites.'
-  },
-  {
-    id: 'emerald',
-    name: 'Emerald Eco-Drive',
-    tagline: 'Sustainable Green EV Plaza',
-    badge: 'ECO-FRIENDLY',
-    primaryColor: '#10B981',
-    bgColor: '#0A1813',
-    cardColor: '#11261E',
-    borderColor: '#1B4332',
-    description: 'Deep botanical forest with bright emerald charging accents. Tailored for EV charging hubs and eco fleets.'
-  },
-  {
-    id: 'sapphire',
-    name: 'Sapphire Tech Oceanic',
-    tagline: 'Aerospace & Transit Control',
-    badge: 'TECH',
-    primaryColor: '#0EA5E9',
-    bgColor: '#0A192F',
-    cardColor: '#112340',
-    borderColor: '#1E3A5F',
-    description: 'Subsea oceanic navy with crisp cyan status indicators. Built for multi-deck transit terminals and airport hubs.'
-  },
-  {
     id: 'light',
-    name: 'Clean Daylight Workspace',
+    name: 'Light Mode',
     tagline: 'Modern Enterprise Daylight',
-    badge: 'DAYLIGHT',
+    badge: 'LIGHT',
     primaryColor: '#2563EB',
     bgColor: '#F8FAFC',
     cardColor: '#FFFFFF',
@@ -75,6 +42,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
 interface ThemeContextType {
   theme: ThemeId;
   setTheme: (theme: ThemeId) => void;
+  toggleTheme: () => void;
   currentTheme: ThemeOption;
   availableThemes: ThemeOption[];
 }
@@ -84,10 +52,10 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeId>(() => {
     const saved = localStorage.getItem('smart_parking_theme') as ThemeId | null;
-    if (saved && THEME_OPTIONS.some(t => t.id === saved)) {
+    if (saved === 'dark' || saved === 'light') {
       return saved;
     }
-    return 'navy';
+    return 'dark';
   });
 
   const setTheme = (newTheme: ThemeId) => {
@@ -95,20 +63,22 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('smart_parking_theme', newTheme);
   };
 
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
   useEffect(() => {
-    // Apply data-theme attribute and class to root document element
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
 
-    THEME_OPTIONS.forEach(t => {
-      root.classList.remove(`theme-${t.id}`);
-    });
-    root.classList.add(`theme-${theme}`);
-
     if (theme === 'light') {
       root.classList.remove('dark');
+      root.classList.remove('theme-navy');
+      root.classList.add('theme-light');
     } else {
       root.classList.add('dark');
+      root.classList.remove('theme-light');
+      root.classList.add('theme-navy');
     }
   }, [theme]);
 
@@ -119,6 +89,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       value={{
         theme,
         setTheme,
+        toggleTheme,
         currentTheme,
         availableThemes: THEME_OPTIONS
       }}
