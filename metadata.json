@@ -1,0 +1,6 @@
+{
+  "name": "Smart Parking Slot Management System",
+  "description": "Full-stack intelligent real-time parking slot management, visual lot reservation, automated fee calculation, QR check-in/checkout, and analytics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

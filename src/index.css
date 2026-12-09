@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root, [data-theme="navy"] {
+  --theme-bg: #101828;
+  --theme-bg-subtle: #0e1626;
+  --theme-surface: #151f33;
+  --theme-surface-hover: #1e2c47;
+  --theme-border: #1e293b;
+  --theme-accent: #7957FF;
+  --theme-accent-hover: #6844f5;
+  --theme-accent-subtle: rgba(121, 87, 255, 0.15);
+  --theme-text-primary: #f8fafc;
+  --theme-text-secondary: #94a3b8;
+  --theme-glow: rgba(121, 87, 255, 0.25);
+}
+
+[data-theme="obsidian"] {
+  --theme-bg: #0B0D11;
+  --theme-bg-subtle: #07090C;
+  --theme-surface: #161920;
+  --theme-surface-hover: #222631;
+  --theme-border: #262934;
+  --theme-accent: #F59E0B;
+  --theme-accent-hover: #D97706;
+  --theme-accent-subtle: rgba(245, 158, 11, 0.15);
+  --theme-text-primary: #fef3c7;
+  --theme-text-secondary: #94a3b8;
+  --theme-glow: rgba(245, 158, 11, 0.25);
+}
+
+[data-theme="emerald"] {
+  --theme-bg: #0A1813;
+  --theme-bg-subtle: #06110D;
+  --theme-surface: #11261E;
+  --theme-surface-hover: #1A3B2F;
+  --theme-border: #1B4332;
+  --theme-accent: #10B981;
+  --theme-accent-hover: #059669;
+  --theme-accent-subtle: rgba(16, 185, 129, 0.15);
+  --theme-text-primary: #ecfdf5;
+  --theme-text-secondary: #94a3b8;
+  --theme-glow: rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="sapphire"] {
+  --theme-bg: #0A192F;
+  --theme-bg-subtle: #061021;
+  --theme-surface: #112340;
+  --theme-surface-hover: #1D3B68;
+  --theme-border: #1E3A5F;
+  --theme-accent: #0EA5E9;
+  --theme-accent-hover: #0284C7;
+  --theme-accent-subtle: rgba(14, 165, 233, 0.15);
+  --theme-text-primary: #f0f9ff;
+  --theme-text-secondary: #94a3b8;
+  --theme-glow: rgba(14, 165, 233, 0.25);
+}
+
+[data-theme="light"] {
+  --theme-bg: #F8FAFC;
+  --theme-bg-subtle: #F1F5F9;
+  --theme-surface: #FFFFFF;
+  --theme-surface-hover: #F8FAFC;
+  --theme-border: #E2E8F0;
+  --theme-accent: #2563EB;
+  --theme-accent-hover: #1D4ED8;
+  --theme-accent-subtle: rgba(37, 99, 235, 0.12);
+  --theme-text-primary: #0F172A;
+  --theme-text-secondary: #64748B;
+  --theme-glow: rgba(37, 99, 235, 0.2);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for dense data tables and parking grids */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
